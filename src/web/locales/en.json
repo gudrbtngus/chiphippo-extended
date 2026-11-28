@@ -81,6 +81,7 @@
       "exportKicad": "KiCad Project…",
       "exportDigital": "Digital Circuit…",
       "exportSvg": "SVG Image…",
+      "exportPdf": "PDF Document…",
       "properties": "Desktop Properties…",
       "delete": "Delete Desktop",
       "share": "Share to Gallery…"
@@ -120,6 +121,7 @@
   "dialog": {
     "filter": {
       "svg": "SVG image",
+      "pdf": "PDF document",
       "project": "Chip Hippo Project",
       "desktop": "Chip Hippo Desktop",
       "memImage": "Memory image",
@@ -148,6 +150,9 @@
     },
     "exportSvg": {
       "title": "Export SVG Image"
+    },
+    "exportPdf": {
+      "title": "Export PDF"
     },
     "exportDigital": {
       "title": "Export to Digital"

@@ -55,6 +55,7 @@
       "exportKicad": "Proyecto de KiCad…",
       "exportDigital": "Circuito de Digital…",
       "exportSvg": "Imagen SVG…",
+      "exportPdf": "Documento PDF…",
       "properties": "Propiedades del escritorio…",
       "delete": "Eliminar escritorio",
       "share": "Compartir en la galería…"
@@ -94,6 +95,7 @@
   "dialog": {
     "filter": {
       "svg": "Imagen SVG",
+      "pdf": "Documento PDF",
       "project": "Proyecto de Chip Hippo",
       "desktop": "Escritorio de Chip Hippo",
       "memImage": "Imagen de memoria",
@@ -122,6 +124,9 @@
     },
     "exportSvg": {
       "title": "Exportar imagen SVG"
+    },
+    "exportPdf": {
+      "title": "Exportar PDF"
     },
     "exportDigital": {
       "title": "Exportar a Digital"

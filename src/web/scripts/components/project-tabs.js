@@ -239,6 +239,7 @@ export class ProjectTabs {
       "desktop-export-kicad": this.#onExportTo && (() => this.#onExportTo(id, "kicad")), // prettier-ignore
       "desktop-export-digital": this.#onExportTo && (() => this.#onExportTo(id, "digital")), // prettier-ignore
       "desktop-export-svg": this.#onExportTo && (() => this.#onExportTo(id, "svg")), // prettier-ignore
+      "desktop-export-pdf": this.#onExportTo && (() => this.#onExportTo(id, "pdf")), // prettier-ignore
       "desktop-share": this.#onShare && (() => this.#onShare(id)),
       "desktop-properties": this.#onProperties && (() => this.#onProperties(id)), // prettier-ignore
       "desktop-delete": this.#onDelete && (() => this.#onDelete(id)),

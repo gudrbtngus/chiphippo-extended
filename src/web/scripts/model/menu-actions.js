@@ -135,6 +135,12 @@ export const DESKTOP_ACTIONS = freeze([
         event: "desktop-export-to",
         payload: "svg",
       },
+      {
+        id: "desktop-export-pdf",
+        labelKey: "menu.desktop.exportPdf",
+        event: "desktop-export-to",
+        payload: "pdf",
+      },
     ],
   },
   SEPARATOR,

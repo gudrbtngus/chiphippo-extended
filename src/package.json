@@ -19,6 +19,7 @@
     "fmt": "prettier --write \"web/**/*.{js,css,html}\" \"app/**/*.js\" \"web-host/**/*.{js,css}\"",
     "lint": "eslint \"web/scripts/**/*.js\" \"app/**/*.js\" \"web-host/**/*.js\"",
     "test": "node --test --test-timeout=30000 \"app/tests/**/*.test.js\" \"web/scripts/tests/**/*.test.js\" \"web-host/tests/**/*.test.js\"",
+    "test:pdf-export": "node --test custom/pdf-export/tests/*.test.cjs",
     "test:svg-export": "node --test custom/svg-export/tests/*.test.*",
     "vendor-markdown": "esbuild web/scripts/vendor/markdown-entry.js --bundle --format=esm --outfile=web/scripts/vendor/markdown.js"
   },

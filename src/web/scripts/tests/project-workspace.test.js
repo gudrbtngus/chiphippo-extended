@@ -2881,7 +2881,7 @@ test("the tab menu IS the Desktop menu, aimed at that tab", async () => {
     [...flyout.querySelectorAll(".popup-menu-item")].map((i) =>
       i.querySelector(".popup-menu-label").textContent.trim(),
     ),
-    ["Chip Hippo Desktop…", "KiCad Project…", "Digital Circuit…", "SVG Image…"],
+    ["Chip Hippo Desktop…", "KiCad Project…", "Digital Circuit…", "SVG Image…", "PDF Document…"],
   );
   // An item acts on the tab it was opened on.
   [...flyout.querySelectorAll(".popup-menu-item")][1].dispatchEvent(
