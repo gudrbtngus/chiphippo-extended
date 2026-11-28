@@ -55,6 +55,7 @@
       "exportKicad": "KiCad 项目…",
       "exportDigital": "Digital 电路…",
       "exportSvg": "SVG 图像…",
+      "exportPdf": "PDF 文档…",
       "properties": "桌面属性…",
       "delete": "删除桌面",
       "share": "分享到图库…"
@@ -94,6 +95,7 @@
   "dialog": {
     "filter": {
       "svg": "SVG 图像",
+      "pdf": "PDF 文档",
       "project": "Chip Hippo 项目",
       "desktop": "Chip Hippo 桌面",
       "memImage": "存储器映像",
@@ -122,6 +124,9 @@
     },
     "exportSvg": {
       "title": "导出 SVG 图像"
+    },
+    "exportPdf": {
+      "title": "导出 PDF"
     },
     "exportDigital": {
       "title": "导出到 Digital"

@@ -55,6 +55,7 @@
       "exportKicad": "Progetto KiCad…",
       "exportDigital": "Circuito Digital…",
       "exportSvg": "Immagine SVG…",
+      "exportPdf": "Documento PDF…",
       "properties": "Proprietà della scrivania…",
       "delete": "Elimina la scrivania",
       "share": "Condividi nella galleria…"
@@ -94,6 +95,7 @@
   "dialog": {
     "filter": {
       "svg": "Immagine SVG",
+      "pdf": "Documento PDF",
       "project": "Progetto Chip Hippo",
       "desktop": "Scrivania Chip Hippo",
       "memImage": "Immagine di memoria",
@@ -122,6 +124,9 @@
     },
     "exportSvg": {
       "title": "Esporta immagine SVG"
+    },
+    "exportPdf": {
+      "title": "Esporta PDF"
     },
     "exportDigital": {
       "title": "Esporta in Digital"

@@ -45,6 +45,7 @@ export const FORMAT_NAMES = Object.freeze({
   kicad: "KiCad",
   digital: "Digital",
   svg: "SVG",
+  pdf: "PDF",
 });
 
 export class DesktopExporter {
@@ -72,13 +73,14 @@ export class DesktopExporter {
    */
   async export(desktop, format, { isCurrent } = {}) {
     if (this.#busy || !desktop) return false;
-    if (isWeb() && format === "svg") {
+    const artwork = format === "svg" || format === "pdf";
+    if (isWeb() && artwork) {
       this.#notifications.notify({ key: "export", variant: "danger", message: "Native export requires the desktop application." });
       return false;
     }
     const formatName = FORMAT_NAMES[format];
     if (!formatName) return false;
-    if (format !== "svg" && !exportable(desktop.doc)) {
+    if (!artwork && !exportable(desktop.doc)) {
       this.#notifications.notify({
         key: "export",
         message: t("export.empty"),
@@ -87,8 +89,8 @@ export class DesktopExporter {
     }
     this.#busy = true;
     try {
-      const result = format === "svg"
-        ? { files: [{ name: `${safeFileBase(desktop.name)}.svg`, text: await serializeDesktopSvg(undefined, { isCurrent }) }], report: [] }
+      const result = artwork
+        ? { files: [{ name: `${safeFileBase(desktop.name)}.${format}`, text: await serializeDesktopSvg(undefined, { isCurrent }) }], report: [] }
         : exportDesktop(format, desktop.doc, desktop);
       if (reportWorthShowing(result.report)) {
         const go = await openExportReport({
@@ -115,7 +117,7 @@ export class DesktopExporter {
       this.#notifications.notify({
         key: "export",
         variant: "danger",
-        message: format === "svg" ? `${t("workspace.failExport")}: ${err.message}` : t("workspace.failExport"),
+        message: artwork ? `${t("workspace.failExport")}: ${err.message}` : t("workspace.failExport"),
       });
       return false;
     } finally {
@@ -137,7 +139,7 @@ export class DesktopExporter {
     this.#notifications.notify({
       key: "export",
       variant: "danger",
-      message: t("workspace.failExport"),
+      message: formatName === "PDF" && res.error ? `${t("workspace.failExport")}: ${res.error}` : t("workspace.failExport"),
     });
   }
 }

@@ -1703,7 +1703,7 @@ async function init() {
   // the menu and the tab strip reach it late-bound, like the workspace.
   let exporter = null;
   const exportDesktopTo = async (id, format) => {
-    if (format === "svg" && workspace?.activeTab?.id !== id) {
+    if ((format === "svg" || format === "pdf") && workspace?.activeTab?.id !== id) {
       await workspace?.selectTab(id);
       if (workspace?.activeTab?.id !== id) return false;
     }
