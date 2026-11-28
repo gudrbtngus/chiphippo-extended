@@ -30,15 +30,20 @@ An unofficial fork of [Chip Hippo](https://github.com/jfigge/chiphippo) that pro
 ### Requirements
 
 - Git
-- Node.js 20 or later
 - npm
+- Node.js
+  - **Upstream requirement:** Node.js 20 or later, as specified in the original project's `package.json`.
+  - **Extended requirement:** Node.js 22.13.0 or later, based on the requirements of the locked dependencies.
+  - **Recommended:** Node.js 24 LTS.
+
+The Extended requirement is specified separately because some dependencies require a newer version of Node.js than the minimum version declared by the upstream project.
 
 ### Installation
 
 Clone this repository and install the dependencies:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/chiphippo-extended.git
+git clone https://github.com/gudrbtngus/chiphippo-extended.git
 cd chiphippo-extended/src
 npm ci
 ```
@@ -52,6 +57,8 @@ npm run dev
 ```
 
 All additional features are accessible in development mode without a separate build or packaging process.
+
+Note: The development command does not specify a separate user data directory. Settings and recovery data may be shared with an installed copy of the original Chip Hippo application.
 
 ## Usage
 
