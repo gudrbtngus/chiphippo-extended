@@ -1555,6 +1555,7 @@
     "confirm": "Export…",
     "note": "Everything wired to them is still exported: their nets keep their names.",
     "empty": "There is nothing on this desktop to export yet.",
+    "nativeRequiresDesktop": "Native export requires the desktop application.",
     "doneTitle": "Exported to {format}",
     "done": "“{name}” was written to {path}",
     "foreign": "{file} in that folder was not written by Chip Hippo, so nothing was changed. Choose an empty folder, or the one this desktop was exported to before.",

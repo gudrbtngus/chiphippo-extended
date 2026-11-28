@@ -75,7 +75,7 @@ export class DesktopExporter {
     if (this.#busy || !desktop) return false;
     const artwork = format === "svg" || format === "pdf";
     if (isWeb() && artwork) {
-      this.#notifications.notify({ key: "export", variant: "danger", message: "Native export requires the desktop application." });
+      this.#notifications.notify({ key: "export", variant: "danger", message: t("export.nativeRequiresDesktop") });
       return false;
     }
     const formatName = FORMAT_NAMES[format];

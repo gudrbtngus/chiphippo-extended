@@ -1529,6 +1529,7 @@
     "confirm": "Exportieren…",
     "note": "Alles, was mit ihnen verdrahtet ist, wird trotzdem exportiert: Ihre Netze behalten ihre Namen.",
     "empty": "Auf diesem Arbeitsblatt gibt es noch nichts zu exportieren.",
+    "nativeRequiresDesktop": "Der native Export erfordert die Desktop-Anwendung.",
     "doneTitle": "Nach {format} exportiert",
     "done": "„{name}“ wurde nach {path} geschrieben",
     "foreign": "{file} in diesem Ordner stammt nicht von Chip Hippo, daher wurde nichts geändert. Wählen Sie einen leeren Ordner oder den, in den dieses Arbeitsblatt zuvor exportiert wurde.",

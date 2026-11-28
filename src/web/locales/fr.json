@@ -1530,6 +1530,7 @@
     "confirm": "Exporter…",
     "note": "Tout ce qui y est câblé est tout de même exporté : leurs réseaux gardent leurs noms.",
     "empty": "Il n'y a encore rien à exporter sur ce bureau.",
+    "nativeRequiresDesktop": "L’exportation native nécessite l’application de bureau.",
     "doneTitle": "Exporté vers {format}",
     "done": "« {name} » a été écrit dans {path}",
     "foreign": "{file} dans ce dossier n'a pas été écrit par Chip Hippo : rien n'a été modifié. Choisissez un dossier vide, ou celui vers lequel ce bureau a déjà été exporté.",

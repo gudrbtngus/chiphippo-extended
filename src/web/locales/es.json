@@ -1530,6 +1530,7 @@
     "confirm": "Exportar…",
     "note": "Todo lo que está cableado a ellas se sigue exportando: sus redes conservan sus nombres.",
     "empty": "Todavía no hay nada que exportar en este escritorio.",
+    "nativeRequiresDesktop": "La exportación nativa requiere la aplicación de escritorio.",
     "doneTitle": "Exportado a {format}",
     "done": "«{name}» se escribió en {path}",
     "foreign": "{file} de esa carpeta no lo escribió Chip Hippo, así que no se cambió nada. Elige una carpeta vacía o la carpeta a la que se exportó antes este escritorio.",
