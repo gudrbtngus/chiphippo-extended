@@ -1513,6 +1513,7 @@
     "confirm": "导出…",
     "note": "与它们相连的一切仍会导出：网络保留原来的名称。",
     "empty": "此桌面上还没有可导出的内容。",
+    "nativeRequiresDesktop": "原生导出需要使用桌面应用程序。",
     "doneTitle": "已导出到 {format}",
     "done": "“{name}”已写入 {path}",
     "foreign": "该文件夹中的 {file} 不是 Chip Hippo 写入的，因此未做任何更改。请选择一个空文件夹，或此桌面之前导出到的文件夹。",

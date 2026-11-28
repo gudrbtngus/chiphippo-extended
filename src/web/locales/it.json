@@ -1530,6 +1530,7 @@
     "confirm": "Esporta…",
     "note": "Tutto ciò che è collegato a essi viene comunque esportato: le loro reti mantengono i nomi.",
     "empty": "Su questa scrivania non c'è ancora nulla da esportare.",
+    "nativeRequiresDesktop": "L'esportazione nativa richiede l'applicazione desktop.",
     "doneTitle": "Esportato in {format}",
     "done": "«{name}» è stato scritto in {path}",
     "foreign": "{file} in quella cartella non è stato scritto da Chip Hippo, quindi non è stato modificato nulla. Scegli una cartella vuota, o quella in cui questa scrivania è già stata esportata.",
