@@ -54,6 +54,7 @@
       "exportDesktop": "Chip Hippo デスクトップ…",
       "exportKicad": "KiCad プロジェクト…",
       "exportDigital": "Digital 回路…",
+      "exportSvg": "SVG 画像…",
       "properties": "デスクトップの情報…",
       "delete": "デスクトップを削除",
       "share": "ギャラリーで共有…"
@@ -92,6 +93,7 @@
   },
   "dialog": {
     "filter": {
+      "svg": "SVG 画像",
       "project": "Chip Hippo プロジェクト",
       "desktop": "Chip Hippo デスクトップ",
       "memImage": "メモリイメージ",
@@ -117,6 +119,9 @@
       "title": "KiCad に書き出す",
       "message": "KiCad プロジェクトのフォルダを選んでください。新しいフォルダでも、以前書き出したフォルダでもかまいません。",
       "button": "ここに書き出す"
+    },
+    "exportSvg": {
+      "title": "SVG 画像をエクスポート"
     },
     "exportDigital": {
       "title": "Digital に書き出す"

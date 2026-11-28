@@ -54,6 +54,7 @@
       "exportDesktop": "Scrivania Chip Hippo…",
       "exportKicad": "Progetto KiCad…",
       "exportDigital": "Circuito Digital…",
+      "exportSvg": "Immagine SVG…",
       "properties": "Proprietà della scrivania…",
       "delete": "Elimina la scrivania",
       "share": "Condividi nella galleria…"
@@ -92,6 +93,7 @@
   },
   "dialog": {
     "filter": {
+      "svg": "Immagine SVG",
       "project": "Progetto Chip Hippo",
       "desktop": "Scrivania Chip Hippo",
       "memImage": "Immagine di memoria",
@@ -117,6 +119,9 @@
       "title": "Esporta in KiCad",
       "message": "Scegli la cartella del progetto KiCad: una nuova, o quella di un'esportazione precedente.",
       "button": "Esporta qui"
+    },
+    "exportSvg": {
+      "title": "Esporta immagine SVG"
     },
     "exportDigital": {
       "title": "Esporta in Digital"

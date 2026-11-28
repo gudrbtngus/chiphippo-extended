@@ -54,6 +54,7 @@
       "exportDesktop": "Chip Hippo 桌面…",
       "exportKicad": "KiCad 项目…",
       "exportDigital": "Digital 电路…",
+      "exportSvg": "SVG 图像…",
       "properties": "桌面属性…",
       "delete": "删除桌面",
       "share": "分享到图库…"
@@ -92,6 +93,7 @@
   },
   "dialog": {
     "filter": {
+      "svg": "SVG 图像",
       "project": "Chip Hippo 项目",
       "desktop": "Chip Hippo 桌面",
       "memImage": "存储器映像",
@@ -117,6 +119,9 @@
       "title": "导出到 KiCad",
       "message": "选择 KiCad 项目的文件夹：新建一个，或选择之前导出过的文件夹。",
       "button": "导出到此处"
+    },
+    "exportSvg": {
+      "title": "导出 SVG 图像"
     },
     "exportDigital": {
       "title": "导出到 Digital"

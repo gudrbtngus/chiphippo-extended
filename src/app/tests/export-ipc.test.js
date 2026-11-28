@@ -64,6 +64,8 @@ test("a request is exactly its format's files, by name, and nothing else", () =>
   assert.equal(validateExport("digital", [{ name: "com3.v2.dig", text: "<x/>" }]), null); // prettier-ignore
   assert.ok(validateExport("digital", [{ name: "_NUL.dig", text: "<x/>" }]));
   assert.ok(validateExport("digital", [{ name: "Bench.dig", text: "<x/>" }]));
+  assert.ok(validateExport("svg", [{ name: "Bench.svg", text: "<svg/>" }]));
+  assert.equal(validateExport("svg", [{ name: "../Bench.svg", text: "<svg/>" }]), null);
   // Unknown format, wrong count, a path, a stray file, mismatched bases.
   assert.equal(validateExport("gerber", kicadFiles()), null);
   assert.equal(validateExport("kicad", kicadFiles().slice(1)), null);
@@ -229,4 +231,20 @@ test("a Digital export saves one file where the panel says", async () => {
   const res = await call({}, "digital", [{ name: "Bench.dig", text: "<c/>" }]);
   assert.equal(res.ok, true);
   assert.equal(fs.readFileSync(target, "utf8"), "<c/>");
+});
+
+test("an SVG export uses the native save dialog and writes vector text", async () => {
+  const dir = tmp();
+  const target = path.join(dir, "Chosen.svg");
+  const text = '<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0L5 5"/></svg>';
+  const { call } = harness({
+    save: (opts) => {
+      assert.match(opts.defaultPath, /Bench\.svg$/);
+      assert.deepEqual(opts.filters[0].extensions, ["svg"]);
+      return { canceled: false, filePath: target };
+    },
+  });
+  const res = await call({}, "svg", [{ name: "Bench.svg", text }]);
+  assert.equal(res.ok, true);
+  assert.equal(fs.readFileSync(target, "utf8"), text);
 });

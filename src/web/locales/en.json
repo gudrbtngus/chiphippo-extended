@@ -80,6 +80,7 @@
       "exportDesktop": "Chip Hippo Desktop…",
       "exportKicad": "KiCad Project…",
       "exportDigital": "Digital Circuit…",
+      "exportSvg": "SVG Image…",
       "properties": "Desktop Properties…",
       "delete": "Delete Desktop",
       "share": "Share to Gallery…"
@@ -118,6 +119,7 @@
   },
   "dialog": {
     "filter": {
+      "svg": "SVG image",
       "project": "Chip Hippo Project",
       "desktop": "Chip Hippo Desktop",
       "memImage": "Memory image",
@@ -143,6 +145,9 @@
       "title": "Export to KiCad",
       "message": "Choose the folder for the KiCad project — a new one, or the one it was exported to before.",
       "button": "Export Here"
+    },
+    "exportSvg": {
+      "title": "Export SVG Image"
     },
     "exportDigital": {
       "title": "Export to Digital"
