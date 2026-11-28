@@ -30,8 +30,11 @@
 // one is waiting on a dialog is ignored rather than queued behind it.
 
 import { t } from "../i18n.js";
+import { isWeb } from "../web-flavour.js";
 import { PopupManager } from "../popup-manager.js";
 import { exportDesktop, exportable } from "../model/export/index.js";
+import { serializeDesktopSvg } from "../../../custom/svg-export/index.js";
+import { safeFileBase } from "../model/export/file-base.js";
 import {
   openExportReport,
   reportWorthShowing,
@@ -41,6 +44,7 @@ import {
 export const FORMAT_NAMES = Object.freeze({
   kicad: "KiCad",
   digital: "Digital",
+  svg: "SVG",
 });
 
 export class DesktopExporter {
@@ -66,11 +70,15 @@ export class DesktopExporter {
    * @param {string} format - "kicad" | "digital".
    * @returns {Promise<boolean>} whether files were written.
    */
-  async export(desktop, format) {
+  async export(desktop, format, { isCurrent } = {}) {
     if (this.#busy || !desktop) return false;
+    if (isWeb() && format === "svg") {
+      this.#notifications.notify({ key: "export", variant: "danger", message: "Native export requires the desktop application." });
+      return false;
+    }
     const formatName = FORMAT_NAMES[format];
     if (!formatName) return false;
-    if (!exportable(desktop.doc)) {
+    if (format !== "svg" && !exportable(desktop.doc)) {
       this.#notifications.notify({
         key: "export",
         message: t("export.empty"),
@@ -79,7 +87,9 @@ export class DesktopExporter {
     }
     this.#busy = true;
     try {
-      const result = exportDesktop(format, desktop.doc, desktop);
+      const result = format === "svg"
+        ? { files: [{ name: `${safeFileBase(desktop.name)}.svg`, text: await serializeDesktopSvg(undefined, { isCurrent }) }], report: [] }
+        : exportDesktop(format, desktop.doc, desktop);
       if (reportWorthShowing(result.report)) {
         const go = await openExportReport({
           formatName,
@@ -105,7 +115,7 @@ export class DesktopExporter {
       this.#notifications.notify({
         key: "export",
         variant: "danger",
-        message: t("workspace.failExport"),
+        message: format === "svg" ? `${t("workspace.failExport")}: ${err.message}` : t("workspace.failExport"),
       });
       return false;
     } finally {

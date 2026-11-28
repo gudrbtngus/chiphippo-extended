@@ -54,6 +54,7 @@
       "exportDesktop": "Chip-Hippo-Arbeitsblatt…",
       "exportKicad": "KiCad-Projekt…",
       "exportDigital": "Digital-Schaltung…",
+      "exportSvg": "SVG-Bild…",
       "properties": "Arbeitsblatteigenschaften…",
       "delete": "Arbeitsblatt löschen",
       "share": "In der Galerie teilen…"
@@ -92,6 +93,7 @@
   },
   "dialog": {
     "filter": {
+      "svg": "SVG-Bild",
       "project": "Chip-Hippo-Projekt",
       "desktop": "Chip-Hippo-Arbeitsblatt",
       "memImage": "Speicherabbild",
@@ -117,6 +119,9 @@
       "title": "Nach KiCad exportieren",
       "message": "Wählen Sie den Ordner für das KiCad-Projekt – einen neuen oder den, in den zuvor exportiert wurde.",
       "button": "Hierher exportieren"
+    },
+    "exportSvg": {
+      "title": "SVG-Bild exportieren"
     },
     "exportDigital": {
       "title": "Nach Digital exportieren"
