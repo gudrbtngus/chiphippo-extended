@@ -54,6 +54,7 @@
 const fs = require("fs");
 const path = require("path");
 const { atomicWrite } = require("../store/io");
+const { embedInter } = require("../../custom/svg-export/font.cjs");
 
 /** A file base name, as model/export/file-base.js makes one. */
 const FILE_BASE = "[\\w][\\w .-]{0,59}";
@@ -83,6 +84,10 @@ const FORMATS = Object.freeze({
   digital: Object.freeze({
     folder: false,
     files: Object.freeze([new RegExp(`^(${FILE_BASE})\\.dig$`)]),
+  }),
+  svg: Object.freeze({
+    folder: false,
+    files: Object.freeze([new RegExp(`^(${FILE_BASE})\\.svg$`)]),
   }),
 });
 
@@ -261,14 +266,15 @@ function registerExportIpc(deps) {
     return { ...res, path: dir };
   }
 
-  async function exportDigital(files) {
+  async function exportSingleFile(format, files) {
     const [file] = files;
-    const from = lastDir.get("digital") ?? deps.defaultDir();
+    const svg = format === "svg";
+    const from = lastDir.get(format) ?? deps.defaultDir();
     const opts = getBookmarks().dialogOpts({
-      title: m("dialog.exportDigital.title", "Export to Digital"),
+      title: svg ? m("dialog.exportSvg.title", "Export SVG Image") : m("dialog.exportDigital.title", "Export to Digital"),
       defaultPath: path.join(from, file.name),
       filters: [
-        { name: m("dialog.filter.digital", "Digital circuit"), extensions: ["dig"] }, // prettier-ignore
+        svg ? { name: m("dialog.filter.svg", "SVG image"), extensions: ["svg"] } : { name: m("dialog.filter.digital", "Digital circuit"), extensions: ["dig"] }, // prettier-ignore
       ],
       properties: ["createDirectory", "showOverwriteConfirmation"],
     });
@@ -276,8 +282,8 @@ function registerExportIpc(deps) {
     if (result.canceled || !result.filePath) return null;
     getBookmarks().captureSave(result);
     const target = path.resolve(result.filePath);
-    atomicWrite(target, file.text);
-    lastDir.set("digital", path.dirname(target));
+    atomicWrite(target, svg ? embedInter(file.text) : file.text);
+    lastDir.set(format, path.dirname(target));
     return {
       ok: true,
       path: target,
@@ -292,7 +298,7 @@ function registerExportIpc(deps) {
     try {
       return format === "kicad"
         ? await exportKicad(valid)
-        : await exportDigital(valid);
+        : await exportSingleFile(format, valid);
     } catch (err) {
       return { ok: false, code: "write", error: err.message };
     }

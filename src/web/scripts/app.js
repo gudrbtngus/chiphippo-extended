@@ -1702,8 +1702,15 @@ async function init() {
   // Desktop ▸ Export To (Feature 390) — built once the toast stack exists;
   // the menu and the tab strip reach it late-bound, like the workspace.
   let exporter = null;
-  const exportDesktopTo = (id, format) =>
-    exporter?.export(workspace?.desktopSnapshot(id), format);
+  const exportDesktopTo = async (id, format) => {
+    if (format === "svg" && workspace?.activeTab?.id !== id) {
+      await workspace?.selectTab(id);
+      if (workspace?.activeTab?.id !== id) return false;
+    }
+    return exporter?.export(workspace?.desktopSnapshot(id), format, {
+      isCurrent: () => workspace?.activeTab?.id === id,
+    });
+  };
 
   // Desk document (Feature 20): the boards/components/wires of the desktop on
   // screen, held in one in-memory DeskDoc. Anything that mutates it dispatches
