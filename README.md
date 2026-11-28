@@ -16,6 +16,15 @@ An unofficial fork of [Chip Hippo](https://github.com/jfigge/chiphippo) that pro
   - Export independently of the current viewport zoom and position.
   - Require no additional dependencies or font preparation.
 
+- **Native PDF Export**
+  - Export breadboard layouts directly as vector PDF documents.
+  - Reuse native SVG serialization without creating intermediate files.
+  - Preserve the original artwork and text as closely as possible.
+  - Apply PDF-specific compatibility processing for Veroboard hole patterns and tightly curved Bus strokes.
+  - Automatically determine single-page dimensions based on the exported artwork.
+  - Use Electron's built-in PDF printing engine without external converters.
+  - Require no additional dependencies.
+
 ## Getting Started
 
 ### Requirements
@@ -54,6 +63,14 @@ All additional features are accessible in development mode without a separate bu
 
 The exported SVG can be opened in a web browser or a compatible vector graphics editor.
 
+### Native PDF Export
+
+1. Open or create a Chip Hippo project.
+2. Navigate to **Desktop > Export > PDF Document**.
+3. Choose the destination file.
+
+The exported PDF preserves vector graphics, with page dimensions automatically determined by the circuit layout.
+
 ## Distribution Policy
 
 This project is distributed as source code only.
@@ -79,6 +96,7 @@ All additional features can be used by running the application directly from the
 Additional functionality is implemented under the `src/custom/` directory to minimize modifications to the original codebase.
 
 - [Native SVG Export](src/custom/svg-export/README.md)
+- [Native PDF Export](src/custom/pdf-export/README.md)
 
 ## License
 

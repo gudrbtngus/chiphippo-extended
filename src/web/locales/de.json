@@ -55,6 +55,7 @@
       "exportKicad": "KiCad-Projekt…",
       "exportDigital": "Digital-Schaltung…",
       "exportSvg": "SVG-Bild…",
+      "exportPdf": "PDF-Dokument…",
       "properties": "Arbeitsblatteigenschaften…",
       "delete": "Arbeitsblatt löschen",
       "share": "In der Galerie teilen…"
@@ -94,6 +95,7 @@
   "dialog": {
     "filter": {
       "svg": "SVG-Bild",
+      "pdf": "PDF-Dokument",
       "project": "Chip-Hippo-Projekt",
       "desktop": "Chip-Hippo-Arbeitsblatt",
       "memImage": "Speicherabbild",
@@ -122,6 +124,9 @@
     },
     "exportSvg": {
       "title": "SVG-Bild exportieren"
+    },
+    "exportPdf": {
+      "title": "PDF exportieren"
     },
     "exportDigital": {
       "title": "Nach Digital exportieren"

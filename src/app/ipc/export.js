@@ -55,6 +55,7 @@ const fs = require("fs");
 const path = require("path");
 const { atomicWrite } = require("../store/io");
 const { embedInter } = require("../../custom/svg-export/font.cjs");
+const { renderPdf } = require("../../custom/pdf-export/index.cjs");
 
 /** A file base name, as model/export/file-base.js makes one. */
 const FILE_BASE = "[\\w][\\w .-]{0,59}";
@@ -88,6 +89,10 @@ const FORMATS = Object.freeze({
   svg: Object.freeze({
     folder: false,
     files: Object.freeze([new RegExp(`^(${FILE_BASE})\\.svg$`)]),
+  }),
+  pdf: Object.freeze({
+    folder: false,
+    files: Object.freeze([new RegExp(`^(${FILE_BASE})\\.pdf$`)]),
   }),
 });
 
@@ -268,13 +273,13 @@ function registerExportIpc(deps) {
 
   async function exportSingleFile(format, files) {
     const [file] = files;
-    const svg = format === "svg";
+    const svg = format === "svg", pdf = format === "pdf";
     const from = lastDir.get(format) ?? deps.defaultDir();
     const opts = getBookmarks().dialogOpts({
-      title: svg ? m("dialog.exportSvg.title", "Export SVG Image") : m("dialog.exportDigital.title", "Export to Digital"),
+      title: pdf ? m("dialog.exportPdf.title", "Export PDF") : svg ? m("dialog.exportSvg.title", "Export SVG Image") : m("dialog.exportDigital.title", "Export to Digital"),
       defaultPath: path.join(from, file.name),
       filters: [
-        svg ? { name: m("dialog.filter.svg", "SVG image"), extensions: ["svg"] } : { name: m("dialog.filter.digital", "Digital circuit"), extensions: ["dig"] }, // prettier-ignore
+        pdf ? { name: m("dialog.filter.pdf", "PDF document"), extensions: ["pdf"] } : svg ? { name: m("dialog.filter.svg", "SVG image"), extensions: ["svg"] } : { name: m("dialog.filter.digital", "Digital circuit"), extensions: ["dig"] }, // prettier-ignore
       ],
       properties: ["createDirectory", "showOverwriteConfirmation"],
     });
@@ -282,7 +287,9 @@ function registerExportIpc(deps) {
     if (result.canceled || !result.filePath) return null;
     getBookmarks().captureSave(result);
     const target = path.resolve(result.filePath);
-    atomicWrite(target, svg ? embedInter(file.text) : file.text);
+    const artwork = svg || pdf ? embedInter(file.text) : file.text;
+    const data = pdf ? await (deps.renderPdf ?? renderPdf)(artwork) : artwork;
+    atomicWrite(target, data);
     lastDir.set(format, path.dirname(target));
     return {
       ok: true,
