@@ -59,3 +59,6 @@ src/npm-debug.log*
 # The gallery submission service (services/gallery-worker): wrangler state + local secrets
 services/gallery-worker/.wrangler/
 services/gallery-worker/.dev.vars
+
+# Custom
+.idea
